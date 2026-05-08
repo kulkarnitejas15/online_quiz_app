@@ -5,7 +5,12 @@ app = Flask(__name__)
 quiz_questions = [
     {
         "question": "What does CPU stand for?",
-        "options": ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Central Processor Utility"],
+        "options": [
+            "Central Process Unit",
+            "Central Processing Unit",
+            "Computer Personal Unit",
+            "Central Processor Utility"
+        ],
         "answer": "Central Processing Unit"
     },
     {
@@ -15,7 +20,12 @@ quiz_questions = [
     },
     {
         "question": "Which company developed Python?",
-        "options": ["Google", "Microsoft", "Apple", "Python Software Foundation"],
+        "options": [
+            "Google",
+            "Microsoft",
+            "Apple",
+            "Python Software Foundation"
+        ],
         "answer": "Python Software Foundation"
     },
     {
@@ -35,10 +45,11 @@ def home():
         score = 0
 
         for q in quiz_questions:
-         selected = request.form.get(q["question"])
 
-         if selected == q["answer"]:
-          score += 1
+            selected = request.form.get(q["question"])
+
+            if selected == q["answer"]:
+                score += 1
 
     return render_template(
         'index.html',
